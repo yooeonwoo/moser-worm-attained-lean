@@ -1,115 +1,92 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Attainment of Minimal Area in Moser's Convex Worm Problem in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization proving that the infimal Lebesgue
-    measure of a convex universal cover for unit-length curves in R^2 is attained by some
-    convex measurable worm cover. Matches MoserWorm.convex_mosers_worm_problem_bound_attained
-    from google-deepmind/formal-conjectures verbatim.
+  name: Attainment of Minimal Area in Moser's Convex Worm Problem in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization proving that the infimal Lebesgue
+    measure of a convex universal cover for unit-length curves in R^2 is attained by some convex measurable
+    worm cover. Matches MoserWorm.convex_mosers_worm_problem_bound_attained from google-deepmind/formal-conjectures
+    verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.MG"]
-  msc2020: ["52A10", "52A40"]
-
+  arxiv:
+  - math.MG
+  msc2020:
+  - 52A10
+  - 52A40
 sources:
-  - title: "Moser's worm problem (convex universal cover existence via Blaschke selection)"
-    authors:
-      - "Leo Moser"
-    id: "url:https://en.wikipedia.org/wiki/Moser%27s_worm_problem"
-    type: "other"
-    location: "https://en.wikipedia.org/wiki/Moser%27s_worm_problem"
-    relationship: "independently-proves"
-    note: >-
-      Classic existence result for Moser's convex worm problem (1966): a minimum-area convex
-      cover for all unit-length curves in R^2 exists by the Blaschke selection theorem. This
-      Lean 4 formalization gives a self-contained proof: passing a minimizing sequence to
-      closures (preserving area via Convex.addHaar_frontier), aligning each cover by a planar
-      rigid motion to contain an explicit unit L-shaped worm (yielding a uniform inner ball
-      closedBall 0 (1/20)), deducing a uniform outer ball closedBall 0 R_0 from convexity and
-      the area bound, extracting a closed limit set Klim via a self-contained diagonal
-      epsilon-net Blaschke selection argument, verifying convexity and worm-cover membership
-      by compactness of SO(2) and bounded translations, and proving volume Klim <= c via
-      homothety Klim <= (1 + 20 * eps) * K(phi k).
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: Moser's worm problem (convex universal cover existence via Blaschke selection)
+  authors:
+  - Leo Moser
+  id: url:https://en.wikipedia.org/wiki/Moser%27s_worm_problem
+  type: other
+  location: https://en.wikipedia.org/wiki/Moser%27s_worm_problem
+  relationship: independently-proves
+  note: 'Classic existence result for Moser''s convex worm problem (1966): a minimum-area convex cover
+    for all unit-length curves in R^2 exists by the Blaschke selection theorem. This Lean 4 formalization
+    gives a self-contained proof: passing a minimizing sequence to closures (preserving area via Convex.addHaar_frontier),
+    aligning each cover by a planar rigid motion to contain an explicit unit L-shaped worm (yielding a
+    uniform inner ball closedBall 0 (1/20)), deducing a uniform outer ball closedBall 0 R_0 from convexity
+    and the area bound, extracting a closed limit set Klim via a self-contained diagonal epsilon-net Blaschke
+    selection argument, verifying convexity and worm-cover membership by compactness of SO(2) and bounded
+    translations, and proving volume Klim <= c via homothety Klim <= (1 + 20 * eps) * K(phi k).'
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/MoserWorm.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration MoserWorm.convex_mosers_worm_problem_bound_attained matches
-      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-      verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/MoserWorm.lean
+  relationship: builds-on
+  note: The theorem declaration MoserWorm.convex_mosers_worm_problem_bound_attained matches google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves MoserWorm.convex_mosers_worm_problem_bound_attained unconditionally without sorry,
-    native_decide, or custom axioms.
+  scope: Proves MoserWorm.convex_mosers_worm_problem_bound_attained unconditionally without sorry, native_decide,
+    or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the 660-line self-contained Blaschke selection and homothety proof from scratch;
-        coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
-        verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement and the
-        L-worm inner/outer ball, diagonal Blaschke selection, and (1 + 20*eps) homothety
-        outline, enforced strict originality and standard-axiom constraints, and ran
-        independent kernel and comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      660-line self-contained Blaschke selection and homothety proof from scratch; coordination, originality
+      audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement and the L-worm
+      inner/outer ball, diagonal Blaschke selection, and (1 + 20*eps) homothety outline, enforced strict
+      originality and standard-axiom constraints, and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration MoserWorm.convex_mosers_worm_problem_bound_attained matches
-    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
-
+  divergences: The theorem declaration MoserWorm.convex_mosers_worm_problem_bound_attained matches google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "MoserWorm"
+  namespace: MoserWorm
   statements:
-    - source: "Moser's convex worm problem / FormalConjectures Wikipedia/MoserWorm.lean"
-      lean: "MoserWorm.convex_mosers_worm_problem_bound_attained"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        MoserWorm.convex_mosers_worm_problem_bound_attained from
-        FormalConjectures/Wikipedia/MoserWorm.lean; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Moser's convex worm problem / FormalConjectures Wikipedia/MoserWorm.lean
+    lean: MoserWorm.convex_mosers_worm_problem_bound_attained
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of MoserWorm.convex_mosers_worm_problem_bound_attained
+      from FormalConjectures/Wikipedia/MoserWorm.lean; proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
